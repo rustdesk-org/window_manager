@@ -120,7 +120,7 @@ class WindowManager {
     // maximize request as a toggle, so unmaximizing here would maximize the
     // window instead.
     final isHyprland = Platform.isLinux &&
-        Platform.environment.containsKey('HYPRLAND_INSTANCE_SIGNATURE');
+        (Platform.environment['HYPRLAND_INSTANCE_SIGNATURE'] ?? '').isNotEmpty;
     if (!isHyprland && await isMaximized()) await unmaximize();
     if (await isMinimized()) await restore();
 
