@@ -116,7 +116,10 @@ class WindowManager {
     await _channel.invokeMethod('waitUntilReadyToShow');
 
     if (await isFullScreen()) await setFullScreen(false);
-    if (await isMaximized()) await unmaximize();
+    // On Linux the compositor picks a new window's state. Hyprland configures
+    // every tiled window as maximized and takes any maximize request as a
+    // toggle, so unmaximizing here would maximize the window instead.
+    if (!Platform.isLinux && await isMaximized()) await unmaximize();
     if (await isMinimized()) await restore();
 
     if (options?.size != null) await setSize(options!.size!);
