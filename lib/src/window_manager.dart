@@ -116,7 +116,12 @@ class WindowManager {
     await _channel.invokeMethod('waitUntilReadyToShow');
 
     if (await isFullScreen()) await setFullScreen(false);
-    if (await isMaximized()) await unmaximize();
+    // Hyprland configures every new window as maximized and takes any
+    // maximize request as a toggle, so unmaximizing here would maximize the
+    // window instead.
+    final isHyprland = Platform.isLinux &&
+        (Platform.environment['HYPRLAND_INSTANCE_SIGNATURE'] ?? '').isNotEmpty;
+    if (!isHyprland && await isMaximized()) await unmaximize();
     if (await isMinimized()) await restore();
 
     if (options?.size != null) await setSize(options!.size!);
